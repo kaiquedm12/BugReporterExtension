@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bug Reporter Pro",
+  "version": "2.0.0",
+  "description": "Ferramenta profissional para monitoramento de APIs, detecção de erros e análise de performance em tempo real no DevTools do Chrome.",
+  "devtools_page": "devtools.html",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

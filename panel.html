@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Reporter Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="charts.js"></script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1>🐛 Bug Reporter Pro</h1>
+      <span class="version">v2.0</span>
+    </div>
+    <div class="header-right">
+      <div class="status-indicator" id="status">
+        <span class="status-dot"></span>
+        <span>Monitorando</span>
+      </div>
+      <button class="btn btn-icon" id="clearBtn" title="Limpar dados">
+        🗑️
+      </button>
+      <button class="btn btn-icon" id="themeToggle" title="Alternar tema">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-value" id="totalRequests">0</span>
+      <span class="stat-label">Total Requests</span>
+    </div>
+    <div class="stat-item stat-success">
+      <span class="stat-value" id="successRequests">0</span>
+      <span class="stat-label">Sucesso</span>
+    </div>
+    <div class="stat-item stat-error">
+      <span class="stat-value" id="errorRequests">0</span>
+      <span class="stat-label">Erros</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="avgTime">0ms</span>
+      <span class="stat-label">Tempo Médio</span>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="filter-group">
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="filter-input" 
+        placeholder="🔍 Filtrar por URL..."
+      >
+    </div>
+    <div class="filter-group">
+      <select id="methodFilter" class="filter-select">
+        <option value="all">Todos os métodos</option>
+        <option value="GET">GET</option>
+        <option value="POST">POST</option>
+        <option value="PUT">PUT</option>
+        <option value="DELETE">DELETE</option>
+        <option value="PATCH">PATCH</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <select id="statusFilter" class="filter-select">
+        <option value="all">Todos os status</option>
+        <option value="success">✅ Sucesso (2xx)</option>
+        <option value="redirect">↗️ Redirect (3xx)</option>
+        <option value="client-error">⚠️ Erro Cliente (4xx)</option>
+        <option value="server-error">❌ Erro Servidor (5xx)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <main class="main-grid">
+    
+    <!-- API Calls Panel -->
+    <div class="card card-large">
+      <div class="card-header">
+        <h2>📡 Chamadas de API em Tempo Real</h2>
+        <span class="badge" id="apiCount">0</span>
+      </div>
+      <div class="card-content" id="apiList">
+        <div class="empty-state">
+          <span>🔄</span>
+          <p>Aguardando requisições...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slow Endpoints -->
+    <div class="card">
+      <div class="card-header">
+        <h2>🐢 Endpoints Mais Lentos</h2>
+      </div>
+      <div class="card-content" id="slowList">
+        <div class="empty-state">
+          <span>⏱️</span>
+          <p>Nenhum dado ainda</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="card">
+      <div class="card-header">
+        <h2>📊 Tempo de Resposta</h2>
+        <select id="chartType" class="filter-select-small">
+          <option value="line">Linha</option>
+          <option value="bar">Barras</option>
+        </select>
+      </div>
+      <div class="card-content chart-container">
+        <canvas id="responseChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Errors Panel -->
+    <div class="card">
+      <div class="card-header">
+        <h2>🚨 Erros Detectados</h2>
+        <span class="badge badge-error" id="errorCount">0</span>
+      </div>
+      <div class="card-content" id="errorList">
+        <div class="empty-state">
+          <span>✅</span>
+          <p>Nenhum erro detectado</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Distribution Chart -->
+    <div class="card">
+      <div class="card-header">
+        <h2>📈 Distribuição de Status</h2>
+      </div>
+      <div class="card-content chart-container">
+        <canvas id="statusChart"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Export Actions -->
+  <footer class="footer">
+    <div class="export-group">
+      <button class="btn btn-primary" id="exportPdf">
+        📄 Exportar PDF
+      </button>
+      <button class="btn btn-secondary" id="exportJson">
+        📋 Exportar JSON
+      </button>
+      <button class="btn btn-secondary" id="exportCsv">
+        📊 Exportar CSV
+      </button>
+    </div>
+    <div class="footer-info">
+      <span id="lastUpdate">Última atualização: --</span>
+    </div>
+  </footer>
+
+  <!-- Request Detail Modal -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detalhes da Requisição</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Content will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="panel.js"></script>
+  <script src="pdf.js"></script>
+</body>
+</html>
